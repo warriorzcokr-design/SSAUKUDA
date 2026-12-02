@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>가입 및 운동 참여 동의서 | 싸우쿠다 트레이닝 센터</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root { --ink:#141412; --muted:#55554F; --line:#D9D9D2; --bg:#F4F4F0; --accent:#13803D; --err:#B42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif; font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%; }
+  header { background:var(--ink); color:#fff; padding:18px 20px; }
+  header .brand { font-weight:900; letter-spacing:.06em; font-size:15px; }
+  header h1 { margin:4px 0 0; font-size:21px; line-height:1.35; }
+  main { max-width:720px; margin:0 auto; padding:16px 16px 48px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:14px; }
+  .card h2 { margin:0 0 12px; font-size:17px; }
+  .hello { font-size:15px; color:var(--muted); }
+  .hello b { color:var(--ink); }
+  label.f { display:block; font-size:14px; font-weight:700; margin:12px 0 6px; }
+  input[type=text], input[type=tel], input[type=date] { width:100%; font-size:16px; padding:12px; border:1px solid #BDBDB5; border-radius:8px; background:#fff; color:var(--ink); min-height:48px; }
+  input:focus { outline:3px solid #9BD8B0; border-color:var(--accent); }
+  .static { padding:12px; background:var(--bg); border-radius:8px; font-weight:700; }
+  .terms { max-height:420px; overflow-y:auto; border:1px solid var(--line); border-radius:8px; padding:4px 14px 14px; background:#FBFBF9; font-size:14.5px; }
+  .terms h3 { font-size:15px; margin:16px 0 6px; }
+  .terms p { margin:0 0 8px; }
+  .terms ul { margin:0 0 8px; padding-left:20px; }
+  .hint { font-size:13px; color:var(--muted); margin:8px 0 0; }
+  .check { display:flex; gap:12px; align-items:flex-start; padding:12px; border:1px solid var(--line); border-radius:8px; margin-top:10px; cursor:pointer; font-size:15px; }
+  .check input { width:24px; height:24px; flex:none; margin-top:1px; accent-color:var(--accent); }
+  .sigwrap { margin-top:8px; }
+  .sigbox { position:relative; border:2px dashed #A9A9A1; border-radius:10px; background:#fff; touch-action:none; }
+  .sigbox canvas { display:block; width:100%; height:180px; border-radius:8px; }
+  .sigbox .ph { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#8A8A83; pointer-events:none; font-size:15px; }
+  .row { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:8px; }
+  .row .ghost { flex:none; white-space:nowrap; }
+  button { font:inherit; cursor:pointer; }
+  .ghost { background:#fff; border:1px solid #BDBDB5; border-radius:8px; padding:10px 14px; min-height:44px; font-size:14px; }
+  .primary { width:100%; background:var(--ink); color:#fff; border:0; border-radius:10px; padding:16px; font-size:17px; font-weight:800; min-height:56px; }
+  .primary:disabled { opacity:.55; cursor:default; }
+  .err { color:var(--err); font-weight:700; font-size:14px; margin:10px 0 0; min-height:1px; }
+  .center { text-align:center; padding:36px 20px; }
+  .center h2 { font-size:21px; margin:0 0 8px; }
+  .ok { width:56px; height:56px; border-radius:50%; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">SSAUKUDA TRAINING CENTER</div>
+  <h1>가입 및 운동 참여 동의서</h1>
+</header>
+<main id="app">
+  <section id="v-loading" class="card center">
+    <p class="hello">동의서를 불러오는 중이에요…</p>
+  </section>
+
+  <section id="v-invalid" class="card center" hidden>
+    <h2>열 수 없는 링크예요</h2>
+    <p class="hello">링크가 잘못되었거나 새 링크로 바뀌었어요.<br>체육관에 다시 요청해 주세요. (010-9339-4183)</p>
+  </section>
+
+  <section id="v-done" class="card center" hidden>
+    <div class="ok" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+    <h2 id="done-title">서명이 완료되었어요</h2>
+    <p class="hello" id="done-msg">이 링크는 이미 서명이 끝났어요. 서명본이 필요하시면 체육관에 요청해 주세요.</p>
+    <p id="done-dl" hidden><a id="dl-link" class="ghost" style="display:inline-block;text-decoration:none;color:var(--ink);margin-top:10px" download>서명본 PDF 저장하기</a></p>
+  </section>
+
+  <form id="v-form" hidden novalidate>
+    <div class="card">
+      <p class="hello" style="margin:0" id="hello"></p>
+    </div>
+
+    <div class="card">
+      <h2>1. 가입자 정보</h2>
+      <label class="f">이름</label>
+      <div class="static" id="member-name"></div>
+      <label class="f" for="birth">생년월일</label>
+      <input id="birth" type="date" required>
+      <div id="member-phone-wrap">
+        <label class="f" for="phone">연락처 <span id="phone-opt" class="hint" hidden>(선택)</span></label>
+        <input id="phone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+      </div>
+    </div>
+
+    <div class="card" id="guardian-card" hidden>
+      <h2>2. 보호자 정보</h2>
+      <label class="f" for="gName">보호자 성명</label>
+      <input id="gName" type="text" autocomplete="name">
+      <label class="f" for="gRel">가입자와의 관계</label>
+      <input id="gRel" type="text" placeholder="예: 부, 모">
+      <label class="f" for="gPhone">보호자 연락처</label>
+      <input id="gPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+    </div>
+
+    <div class="card">
+      <h2>동의서 내용</h2>
+      <div class="terms" id="terms" tabindex="0" aria-label="동의서 본문"></div>
+      <p class="hint">본문을 끝까지 내려 읽어 주세요.</p>
+      <label class="check"><input type="checkbox" id="agreeTerms"><span id="t-terms"></span></label>
+      <label class="check"><input type="checkbox" id="agreePrivacy"><span id="t-privacy"></span></label>
+      <label class="check" id="guardian-check" hidden><input type="checkbox" id="agreeGuardian"><span id="t-guardian"></span></label>
+    </div>
+
+    <div class="card">
+      <h2>서명</h2>
+      <div id="sig-member-block">
+        <label class="f" id="sig-member-label">가입자 서명</label>
+        <div class="sigwrap">
+          <div class="sigbox"><canvas id="sigMember" aria-label="가입자 서명 칸"></canvas><div class="ph" id="ph-sigMember">여기에 손가락으로 서명해 주세요</div></div>
+          <div class="row"><span class="hint" id="sig-member-hint"></span><button type="button" class="ghost" data-clear="sigMember">지우기</button></div>
+        </div>
+      </div>
+      <div id="sig-guardian-block" hidden>
+        <label class="f">보호자 서명</label>
+        <div class="sigwrap">
+          <div class="sigbox"><canvas id="sigGuardian" aria-label="보호자 서명 칸"></canvas><div class="ph" id="ph-sigGuardian">여기에 손가락으로 서명해 주세요</div></div>
+          <div class="row"><span class="hint"></span><button type="button" class="ghost" data-clear="sigGuardian">지우기</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>서명본 받기 (선택)</h2>
+      <label class="f" for="email">서명본 PDF를 받을 이메일</label>
+      <input id="email" type="email" inputmode="email" placeholder="example@naver.com" autocomplete="email">
+      <p class="hint">적어 주시면 제출 후 서명본을 이메일로 보내 드려요. 이메일 주소는 발송에만 쓰고 따로 저장하지 않아요.</p>
+    </div>
+
+    <button type="submit" class="primary" id="submit">동의하고 제출하기</button>
+    <p class="err" id="err" role="alert"></p>
+    <p class="hint" style="text-align:center">제출하면 서명본이 싸우쿠다 트레이닝 센터에 안전하게 보관돼요.</p>
+  </form>
+</main>
+
+<script>
+// 구글 Apps Script 웹 앱 주소 (서명 내용은 관장님 구글 드라이브에 저장됩니다)
+const API_URL = 'https://script.google.com/macros/s/AKfycbwf7qimWc1rSJ17M_WGT6omSAx33nPz1xgoH1xroFK06vumMKcuTncseJYMVjlMaGfg/exec';
+const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
+let DATA = null;
+let minor = false;
+
+async function api(action, body) {
+  if (DEMO) return demoApi(action, body);
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: action }, body)) });
+  if (!r.ok) throw new Error('서버에 연결하지 못했어요.');
+  const j = await r.json();
+  if (!j.ok) throw new Error(String(j.error || '오류가 났어요.').replace(/^Error:\s*/, ''));
+  return j.data;
+}
+
+function demoApi(action, body) {
+  return new Promise((resolve) => setTimeout(() => {
+    if (action === 'load') resolve(DEMO_DATA);
+    else resolve({ ok: true, when: '2026년 12월 02일 14:30', fileName: 'demo.pdf', mailed: body.payload.email || '', pdfBase64: '' });
+  }, 400));
+}
+
+const $ = (id) => document.getElementById(id);
+
+function show(view) { ['v-loading', 'v-invalid', 'v-done', 'v-form'].forEach((v) => { $(v).hidden = v !== view; }); }
+
+function renderTerms() {
+  const box = $('terms');
+  DATA.terms.forEach((t) => {
+    const h = document.createElement('h3'); h.textContent = t.title; box.appendChild(h);
+    let ul = null;
+    t.lines.forEach((l) => {
+      if (l.indexOf('- ') === 0) {
+        if (!ul) { ul = document.createElement('ul'); box.appendChild(ul); }
+        const li = document.createElement('li'); li.textContent = l.slice(2); ul.appendChild(li);
+      } else {
+        ul = null;
+        const p = document.createElement('p'); p.textContent = l; box.appendChild(p);
+      }
+    });
+  });
+}
+
+// 서명 패드
+const pads = {};
+function makePad(id) {
+  const c = $(id), ctx = c.getContext('2d');
+  const pad = { c, ctx, drawn: false, drawing: false, last: null };
+  function size() {
+    const r = c.getBoundingClientRect(), dpr = Math.max(1, window.devicePixelRatio || 1);
+    const prev = pad.drawn ? c.toDataURL('image/png') : null;
+    c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, r.width, r.height);
+    ctx.lineWidth = 2.6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#111111';
+    if (prev) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = prev; }
+  }
+  function pos(e) { const r = c.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  c.addEventListener('pointerdown', (e) => { e.preventDefault(); c.setPointerCapture(e.pointerId); pad.drawing = true; pad.last = pos(e); ctx.beginPath(); ctx.arc(pad.last.x, pad.last.y, 1.2, 0, Math.PI * 2); ctx.fillStyle = '#111111'; ctx.fill(); });
+  c.addEventListener('pointermove', (e) => {
+    if (!pad.drawing) return; e.preventDefault();
+    const p = pos(e); ctx.beginPath(); ctx.moveTo(pad.last.x, pad.last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    pad.last = p;
+    if (!pad.drawn) { pad.drawn = true; $('ph-' + id).hidden = true; }
+  });
+  const end = () => { pad.drawing = false; };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end); c.addEventListener('pointerleave', end);
+  pad.clear = () => { pad.drawn = false; $('ph-' + id).hidden = false; size(); };
+  pad.size = size;
+  pad.data = () => {
+    if (!pad.drawn) return '';
+    const out = document.createElement('canvas'); out.width = 600; out.height = 200;
+    const o = out.getContext('2d'); o.fillStyle = '#fff'; o.fillRect(0, 0, 600, 200); o.drawImage(c, 0, 0, 600, 200);
+    return out.toDataURL('image/png');
+  };
+  pads[id] = pad;
+  size();
+}
+
+function init() {
+  if (DATA.state === 'invalid') { show('v-invalid'); return; }
+  if (DATA.state === 'done') { show('v-done'); return; }
+  show('v-form');
+  $('member-name').textContent = DATA.name;
+  $('hello').innerHTML = '';
+  const b = document.createElement('b'); b.textContent = DATA.name;
+  $('hello').append(minor ? '' : '', b, minor
+    ? ' 회원의 가입 동의서입니다. 보호자께서 내용을 확인하시고 아래에 정보 입력과 서명을 해 주세요.'
+    : ' 님, 싸우쿠다 트레이닝 센터 가입 동의서입니다. 내용을 확인하시고 아래에 정보 입력과 서명을 해 주세요.');
+  renderTerms();
+  $('t-terms').textContent = DATA.checks.terms;
+  $('t-privacy').textContent = DATA.checks.privacy;
+  $('t-guardian').textContent = DATA.checks.guardian;
+  if (minor) {
+    $('guardian-card').hidden = false; $('guardian-check').hidden = false; $('sig-guardian-block').hidden = false;
+    $('phone-opt').hidden = false;
+    $('sig-member-label').textContent = '가입자(자녀) 서명 (선택)';
+    $('sig-member-hint').textContent = '자녀가 직접 서명할 수 있으면 함께 받아 주세요.';
+  }
+  makePad('sigMember');
+  if (minor) makePad('sigGuardian');
+  document.querySelectorAll('[data-clear]').forEach((btn) => btn.addEventListener('click', () => pads[btn.dataset.clear].clear()));
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => Object.values(pads).forEach((p) => p.size()), 150); });
+  $('v-form').addEventListener('submit', onSubmit);
+}
+
+function fail(msg, el) { $('err').textContent = msg; if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (el.focus) el.focus(); } }
+
+function onSubmit(e) {
+  e.preventDefault();
+  $('err').textContent = '';
+  const v = (id) => $(id).value.trim();
+  if (!v('birth')) return fail('생년월일을 입력해 주세요.', $('birth'));
+  if (!minor && !v('phone')) return fail('연락처를 입력해 주세요.', $('phone'));
+  if (minor && !v('gName')) return fail('보호자 성명을 입력해 주세요.', $('gName'));
+  if (minor && !v('gRel')) return fail('가입자와의 관계를 입력해 주세요.', $('gRel'));
+  if (minor && !v('gPhone')) return fail('보호자 연락처를 입력해 주세요.', $('gPhone'));
+  if (!$('agreeTerms').checked) return fail('동의서 내용 동의에 체크해 주세요.', $('agreeTerms'));
+  if (!$('agreePrivacy').checked) return fail('개인정보 수집·이용 동의에 체크해 주세요.', $('agreePrivacy'));
+  if (minor && !$('agreeGuardian').checked) return fail('보호자 동의에 체크해 주세요.', $('agreeGuardian'));
+  if (!minor && !pads.sigMember.drawn) return fail('서명을 해 주세요.', $('sigMember'));
+  if (minor && !pads.sigGuardian.drawn) return fail('보호자 서명을 해 주세요.', $('sigGuardian'));
+  if (v('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email'))) return fail('이메일 주소를 다시 확인해 주세요.', $('email'));
+
+  const btn = $('submit'); btn.disabled = true; btn.textContent = '제출 중… 잠시만 기다려 주세요';
+  const payload = {
+    token: DATA.token, birth: v('birth'), phone: v('phone'),
+    gName: minor ? v('gName') : '', gRel: minor ? v('gRel') : '', gPhone: minor ? v('gPhone') : '',
+    agreeTerms: true, agreePrivacy: true, agreeGuardian: minor ? true : false,
+    sigMember: pads.sigMember.data(), sigGuardian: minor ? pads.sigGuardian.data() : '',
+    device: navigator.userAgent,
+    email: v('email'),
+  };
+  api('submit', { payload: payload })
+    .then((res) => {
+      show('v-done');
+      $('done-title').textContent = '제출이 완료되었어요';
+      const inApp = /KAKAOTALK|NAVER|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent);
+      let msg = res.when + '에 서명되었습니다. 감사합니다!';
+      if (res.mailed) msg += ' 서명본을 ' + res.mailed + '(으)로 보내 드렸어요.';
+      else if (res.mailError) msg += ' 이메일 발송은 실패했어요. 서명본이 필요하시면 체육관에 요청해 주세요.';
+      else if (inApp) msg += ' 서명본은 체육관에 안전하게 보관돼요. 필요하시면 체육관에 요청해 주세요.';
+      else msg += ' 아래 버튼으로 서명본을 저장할 수 있어요.';
+      $('done-msg').textContent = msg;
+      if (!inApp && res.pdfBase64) {
+        try {
+          const bin = atob(res.pdfBase64), arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          const url = URL.createObjectURL(new Blob([arr], { type: 'application/pdf' }));
+          $('dl-link').href = url; $('dl-link').download = res.fileName; $('done-dl').hidden = false;
+        } catch (err) {}
+      }
+      window.scrollTo(0, 0);
+    })
+    .catch((err) => {
+      btn.disabled = false; btn.textContent = '동의하고 제출하기';
+      fail((err && err.message ? err.message : '제출하지 못했어요.') + ' 문제가 계속되면 체육관(010-9339-4183)에 알려 주세요.');
+    });
+}
+
+const DEMO_DATA = { state: 'open', token: 'demo', name: '홍길동', type: /[?&]type=adult/.test(location.search) ? '성인' : '미성년', terms: [
+  { title: '제1조. 운동의 특성 및 부상 위험에 대한 확인', lines: ['(미리보기) 실제 화면에는 동의서 제1조~제7조 전문이 표시됩니다.', '- 타박상, 찰과상, 근육 및 인대 손상', '- 관절 및 골절 부상'] },
+  { title: '제7조. 최종 확인 및 동의', lines: ['본인은 위 내용을 충분히 읽고 이해하였으며, 궁금한 사항에 대해 확인할 기회를 가졌습니다.'] }],
+  checks: { terms: '위 동의서(제1조~제7조)의 내용을 모두 읽고 이해했으며, 이에 동의합니다. (필수)', privacy: '제6조의 개인정보 수집·이용에 동의합니다. (필수)', guardian: '보호자(법정대리인)로서 위 가입자의 가입 및 운동 참여, 개인정보 수집·이용에 동의합니다. (필수)' } };
+
+async function start() {
+  const t = (new URLSearchParams(location.search).get('t') || '').trim();
+  try {
+    if (!t && !DEMO) { show('v-invalid'); return; }
+    DATA = await api('load', { t: t });
+    minor = DATA.type === '미성년';
+    init();
+  } catch (e) {
+    show('v-invalid');
+    $('v-invalid').querySelector('p').textContent = e.message + ' 잠시 후 다시 열어 보시고, 계속 안 되면 체육관(010-9339-4183)에 알려 주세요.';
+  }
+}
+start();
+</script>
+</body>
+</html>

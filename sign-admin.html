@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>동의서 관리 | 싸우쿠다</title>
+<meta name="apple-mobile-web-app-title" content="동의서 관리">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#141412">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root { --ink:#141412; --muted:#5A5A54; --line:#DADAD3; --bg:#F2F2EE; --accent:#13803D; --err:#B42318; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif; font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%; }
+  header { background:var(--ink); color:#fff; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  header .t { font-weight:900; font-size:18px; }
+  header .s { font-size:11px; letter-spacing:.18em; color:#CFCFC8; }
+  main { max-width:560px; margin:0 auto; padding:14px 14px 40px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:12px; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  label.f { display:block; font-size:14px; font-weight:700; margin:0 0 6px; }
+  input[type=text], input[type=password] { width:100%; font-size:17px; padding:12px; border:1px solid #BDBDB5; border-radius:10px; min-height:50px; color:var(--ink); background:#fff; }
+  input:focus { outline:3px solid #9BD8B0; border-color:var(--accent); }
+  .seg { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 14px; }
+  .seg button { min-height:56px; border-radius:10px; border:1.5px solid #BDBDB5; line-height:1.25; background:#fff; font-size:16px; font-weight:700; color:var(--ink); }
+  .seg button small { display:block; font-size:12px; font-weight:500; opacity:.8; }
+  .seg button[aria-pressed=true] { border-color:var(--ink); background:var(--ink); color:#fff; }
+  button { font:inherit; cursor:pointer; }
+  .primary { width:100%; min-height:54px; border:0; border-radius:12px; background:var(--ink); color:#fff; font-size:17px; font-weight:800; }
+  .primary:disabled { opacity:.5; }
+  .btns { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin-top:12px; }
+  .btn { min-height:48px; border-radius:10px; border:1px solid #BDBDB5; background:#fff; font-size:14px; font-weight:700; color:var(--ink); text-decoration:none; display:flex; align-items:center; justify-content:center; text-align:center; padding:6px; }
+  .btn.kakao { background:#FEE500; border-color:#E5CE00; color:#191600; }
+  .err { color:var(--err); font-weight:700; font-size:14px; margin:10px 0 0; }
+  .msg { font-size:14px; color:var(--accent); font-weight:700; margin:10px 0 0; }
+  .made { border:2px solid var(--accent); }
+  .linkbox { font-size:13px; word-break:break-all; background:var(--bg); border-radius:8px; padding:10px; color:var(--muted); margin-top:8px; }
+  .stats { display:flex; gap:8px; margin-bottom:10px; }
+  .stat { flex:1; background:#fff; border:1px solid var(--line); border-radius:12px; padding:10px; text-align:center; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { font-size:12px; color:var(--muted); }
+  .item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-top:1px solid var(--line); }
+  .item:first-child { border-top:0; }
+  .item .n { font-weight:800; }
+  .item .d { font-size:12.5px; color:var(--muted); }
+  .badge { font-size:12px; font-weight:800; padding:4px 9px; border-radius:999px; white-space:nowrap; }
+  .b-done { background:#DDF3E4; color:#0E5F2D; }
+  .b-wait { background:#FFF1D6; color:#7A4B00; }
+  .b-none { background:#ECECE7; color:#55554F; }
+  .acts { display:flex; gap:6px; flex:none; }
+  .mini { min-height:40px; padding:0 12px; border-radius:9px; border:1px solid #BDBDB5; background:#fff; font-size:13px; font-weight:700; color:var(--ink); text-decoration:none; display:inline-flex; align-items:center; }
+  .row { display:flex; gap:8px; align-items:center; margin-top:10px; font-size:14px; }
+  .row input { width:20px; height:20px; accent-color:var(--accent); }
+  .ghost { background:none; border:0; color:#fff; font-size:13px; text-decoration:underline; min-height:44px; }
+  .empty { color:var(--muted); font-size:14px; text-align:center; padding:12px; }
+  [hidden] { display:none !important; }
+  textarea.copy { position:fixed; left:-9999px; top:0; }
+</style>
+</head>
+<body>
+<header>
+  <div><div class="s">SSAUKUDA</div><div class="t">동의서 관리</div></div>
+  <button class="ghost" id="logout" hidden>잠금</button>
+</header>
+<main>
+  <section id="v-login" class="card">
+    <h2>관리자 비밀번호</h2>
+    <form id="f-login">
+      <label class="f" for="pin">비밀번호</label>
+      <input id="pin" type="password" autocomplete="current-password" required>
+      <label class="row"><input type="checkbox" id="remember"> 이 휴대폰에서 기억하기</label>
+      <button class="primary" style="margin-top:14px" id="b-login">들어가기</button>
+      <p class="err" id="e-login" role="alert"></p>
+    </form>
+  </section>
+
+  <div id="v-app" hidden>
+    <section class="card">
+      <h2>새 서명 요청 보내기</h2>
+      <form id="f-new">
+        <label class="f" for="name">회원 이름</label>
+        <input id="name" type="text" placeholder="예: 홍길동" autocomplete="off">
+        <div class="seg" role="group" aria-label="구분">
+          <button type="button" data-type="미성년" aria-pressed="true">미성년<small>보호자 서명</small></button>
+          <button type="button" data-type="성인" aria-pressed="false">성인<small>본인 서명</small></button>
+        </div>
+        <button class="primary" id="b-new">서명 링크 만들기</button>
+        <p class="err" id="e-new" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="card made" id="v-made" hidden>
+      <h2 id="made-title"></h2>
+      <div class="btns">
+        <button class="btn kakao" id="b-share">카카오톡 등<br>공유</button>
+        <a class="btn" id="b-sms" href="#">문자로<br>보내기</a>
+        <button class="btn" id="b-copy">링크<br>복사</button>
+      </div>
+      <p class="msg" id="m-made"></p>
+      <div class="linkbox" id="made-link"></div>
+    </section>
+
+    <div class="stats">
+      <div class="stat"><b id="s-wait">-</b><span>서명 대기</span></div>
+      <div class="stat"><b id="s-done">-</b><span>서명 완료</span></div>
+    </div>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px">
+        <h2 style="margin:0">최근 요청</h2>
+        <button class="mini" id="b-refresh">새로고침</button>
+      </div>
+      <div id="list"><div class="empty">불러오는 중…</div></div>
+      <p class="err" id="e-list" role="alert"></p>
+    </section>
+  </div>
+</main>
+<textarea class="copy" id="copybox" aria-hidden="true" tabindex="-1"></textarea>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let PIN = '';
+let type = '미성년';
+let current = null;
+
+function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+// 구글 Apps Script 웹 앱 주소 (기록은 관장님 구글 시트에 저장됩니다)
+const API_URL = 'https://script.google.com/macros/s/AKfycbwf7qimWc1rSJ17M_WGT6omSAx33nPz1xgoH1xroFK06vumMKcuTncseJYMVjlMaGfg/exec';
+const DEMO = !API_URL || /[?&]demo=1/.test(location.search);
+
+async function call(fn, pin, name, type) {
+  if (DEMO) return demoCall(fn, pin, name, type);
+  const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: fn, pin: pin, name: name, type: type }) });
+  if (!r.ok) throw new Error('서버에 연결하지 못했어요. 잠시 후 다시 시도해 주세요.');
+  const j = await r.json();
+  if (!j.ok) throw new Error(String(j.error || '오류가 났어요.').replace(/^Error:\s*/, ''));
+  return j.data;
+}
+
+const DEMO_ITEMS = [
+  { name: '김민수', type: '미성년', status: '대기', requested: '12.02 13:50', signedAt: '', pdf: '', link: 'https://ssaukuda.com/sign.html?t=demo', share: '[싸우쿠다 트레이닝 센터]\n김민수 회원의 가입 및 운동 참여 동의서입니다.\n보호자께서 아래 링크를 눌러 내용을 확인하시고 서명해 주세요.\n\nhttps://ssaukuda.com/sign.html?t=demo' },
+  { name: '이서연', type: '성인', status: '완료', requested: '12.01 19:10', signedAt: '12.01 21:03', pdf: '#', link: '', share: '' },
+];
+function demoCall(fn, pin, name, type) {
+  return new Promise((resolve, reject) => setTimeout(() => {
+    if (fn === 'adminList') { if (!pin) return reject(new Error('비밀번호를 입력해 주세요.')); return resolve({ items: DEMO_ITEMS, waiting: 1, done: 1 }); }
+    const link = 'https://ssaukuda.com/sign.html?t=demo';
+    resolve({ name: name, type: type, link: link, share: '[싸우쿠다 트레이닝 센터]\n' + name + (type === '미성년' ? ' 회원의 가입 및 운동 참여 동의서입니다.\n보호자께서 아래 링크를 눌러 내용을 확인하시고 서명해 주세요.' : ' 님, 가입 및 운동 참여 동의서입니다.\n아래 링크를 눌러 내용을 확인하시고 서명해 주세요.') + '\n\n' + link });
+  }, 300));
+}
+
+function copyText(text) {
+  const box = $('copybox'); box.value = text; box.select(); box.setSelectionRange(0, text.length);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  if (!ok && navigator.clipboard) { navigator.clipboard.writeText(text).then(() => {}, () => {}); ok = true; }
+  return ok;
+}
+
+async function shareText(text, msgEl) {
+  if (navigator.share) {
+    try { await navigator.share({ text: text }); return; }
+    catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  copyText(text);
+  msgEl.textContent = '안내문과 링크를 복사했어요. 카카오톡 대화방에 붙여넣기 하세요.';
+}
+
+function smsHref(text) {
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  return 'sms:' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(text);
+}
+
+function setType(t) {
+  type = t;
+  document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.type === t)));
+}
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function renderList(res) {
+  $('s-wait').textContent = res.waiting; $('s-done').textContent = res.done;
+  const box = $('list'); box.innerHTML = '';
+  if (!res.items.length) { box.appendChild(el('div', 'empty', '아직 요청이 없어요.')); return; }
+  res.items.forEach((it) => {
+    const row = el('div', 'item');
+    const left = el('div');
+    const top = el('div'); top.appendChild(el('span', 'n', it.name + ' '));
+    const cls = it.status === '완료' ? 'b-done' : it.status === '대기' ? 'b-wait' : 'b-none';
+    top.appendChild(el('span', 'badge ' + cls, it.status));
+    left.appendChild(top);
+    left.appendChild(el('div', 'd', it.type + (it.status === '완료' ? ' · 서명 ' + it.signedAt : it.requested ? ' · 요청 ' + it.requested : '')));
+    row.appendChild(left);
+    const acts = el('div', 'acts');
+    if (it.status === '완료' && it.pdf) {
+      const a = el('a', 'mini', 'PDF'); a.href = it.pdf; a.target = '_blank'; a.rel = 'noopener'; acts.appendChild(a);
+    } else if (it.share) {
+      const b = el('button', 'mini', '다시 보내기');
+      b.addEventListener('click', () => showMade({ name: it.name, type: it.type, link: it.link, share: it.share }, true));
+      acts.appendChild(b);
+    }
+    row.appendChild(acts);
+    box.appendChild(row);
+  });
+}
+
+async function refresh() {
+  $('e-list').textContent = '';
+  try { renderList(await call('adminList', PIN)); }
+  catch (e) { $('e-list').textContent = e.message; }
+}
+
+function showMade(res, again) {
+  current = res;
+  $('made-title').textContent = res.name + (again ? ' · 링크 다시 보내기' : ' · 링크가 만들어졌어요');
+  $('made-link').textContent = res.link;
+  $('b-sms').href = smsHref(res.share);
+  $('m-made').textContent = '아래 버튼으로 ' + (res.type === '미성년' ? '보호자께' : '회원께') + ' 보내 주세요.';
+  $('v-made').hidden = false;
+  $('v-made').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function login(pin, silent) {
+  $('e-login').textContent = ''; $('b-login').disabled = true;
+  try {
+    const res = await call('adminList', pin);
+    PIN = pin;
+    if ($('remember').checked) store('ssk_pin', pin);
+    $('v-login').hidden = true; $('v-app').hidden = false; $('logout').hidden = false;
+    renderList(res);
+  } catch (e) {
+    if (silent) store('ssk_pin', null);
+    $('e-login').textContent = e.message;
+  } finally { $('b-login').disabled = false; }
+}
+
+$('f-login').addEventListener('submit', (e) => { e.preventDefault(); login($('pin').value.trim()); });
+$('logout').addEventListener('click', () => { store('ssk_pin', null); PIN = ''; location.reload(); });
+document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => setType(b.dataset.type)));
+
+$('f-new').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('e-new').textContent = '';
+  const name = $('name').value.trim();
+  if (!name) { $('e-new').textContent = '회원 이름을 입력해 주세요.'; $('name').focus(); return; }
+  const btn = $('b-new'); btn.disabled = true; btn.textContent = '만드는 중…';
+  try {
+    const res = await call('adminCreate', PIN, name, type);
+    $('name').value = '';
+    showMade(res, false);
+    refresh();
+  } catch (err) { $('e-new').textContent = err.message; }
+  finally { btn.disabled = false; btn.textContent = '서명 링크 만들기'; }
+});
+
+$('b-share').addEventListener('click', () => current && shareText(current.share, $('m-made')));
+$('b-copy').addEventListener('click', () => { if (!current) return; copyText(current.share); $('m-made').textContent = '안내문과 링크를 복사했어요. 원하는 곳에 붙여넣기 하세요.'; });
+$('b-refresh').addEventListener('click', refresh);
+
+const saved = load('ssk_pin');
+if (saved) { $('remember').checked = true; login(saved, true); }
+</script>
+</body>
+</html>
