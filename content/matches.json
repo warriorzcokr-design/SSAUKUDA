@@ -1457,6 +1457,42 @@
       "weight": "67kg",
       "result": "판정패",
       "opponent": "vs 박형수 · 서두원짐"
+    },
+    {
+      "date": "2026.11.28.토",
+      "event": "WARRIORZ Ⅱ",
+      "division": "비기너",
+      "name": "박주현",
+      "weight": "58kg",
+      "result": "판정패",
+      "opponent": "vs 민철희 · 싸비MMA, 철산"
+    },
+    {
+      "date": "2026.11.28.토",
+      "event": "WARRIORZ Ⅱ",
+      "division": "비기너",
+      "name": "최정호",
+      "weight": "71.5kg",
+      "result": "1R, KO승(펀치)",
+      "opponent": "vs 김종시 · 싸비MMA, 합정"
+    },
+    {
+      "date": "2026.11.28.토",
+      "event": "WARRIORZ Ⅱ",
+      "division": "비기너",
+      "name": "양민서",
+      "weight": "75kg",
+      "result": "판정패",
+      "opponent": " · 싸비MMA, 철산"
+    },
+    {
+      "date": "2026.11.28.토",
+      "event": "WARRIORZ Ⅱ",
+      "division": "아마추어",
+      "name": "김민규",
+      "weight": "85.5kg",
+      "result": "1R, 길로틴 초크에 의한 서브미션승",
+      "opponent": "vs 이병철 · 빅마우스짐"
     }
   ]
 }
