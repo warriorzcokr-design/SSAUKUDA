@@ -21,6 +21,14 @@ const PAGES = {
     title: '관장 박석한 코치 소개 | 제주 MMA 싸우쿠다',
     desc: '제주 MMA 체육관 싸우쿠다 관장 박석한. 태권도, 극진 공수도를 거쳐 로드FC 프로 MMA까지 걸어온 길과 전적.',
   },
+  'classes.html': {
+    title: '수업 안내 · 시간표 | 제주 MMA 싸우쿠다',
+    desc: '제주 MMA 체육관 싸우쿠다 수업 안내. 레슬링·킥복싱·주짓수 그룹 수업 시간표, 진행 방식, 준비물, 1:1 P.T.',
+  },
+  'price.html': {
+    title: '수강료 · 등록 안내 | 제주 MMA 싸우쿠다',
+    desc: '제주 MMA 체육관 싸우쿠다 수강료. 1회권 3만원부터, 횟수별 월 요금, 1:1 P.T, 등록 조건과 보험 안내.',
+  },
   'records.html': {
     title: '선수 · 시합 기록 | 제주 MMA 싸우쿠다',
     desc: '제주 MMA 체육관 싸우쿠다 선수들의 시합 기록과 선수별 전적·승률. 로드FC, WARRIORZ, BLACK COMBAT 등.',
@@ -166,7 +174,7 @@ ${ICONS}<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;
 <header style="border-bottom: 1px solid #2A2926">
 <div style="max-width: 1100px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
 <a href="../index.html" style="display: flex; align-items: baseline; gap: 10px; text-decoration: none"><span style="font-family: 'Black Han Sans', sans-serif; font-size: 26px">SSAUKUDA</span><span style="font-size: 12px; color: #A8A39A; letter-spacing: 2px">TRAINING CENTER</span></a>
-<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px"><a href="../index.html#classes" style="text-decoration: none">수업 안내</a><a href="../index.html#price" style="text-decoration: none">수강료</a><a href="../coach.html" style="text-decoration: none">코치 소개</a><a href="../records.html" style="text-decoration: none; color: #2EC45A; font-weight: 700">선수·시합</a></nav>
+<nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px"><a href="../classes.html" style="text-decoration: none">수업 안내</a><a href="../price.html" style="text-decoration: none">수강료</a><a href="../coach.html" style="text-decoration: none">코치 소개</a><a href="../records.html" style="text-decoration: none; color: #2EC45A; font-weight: 700">선수·시합</a></nav>
 </div>
 </header>
 <main style="max-width: 1100px; margin: 0 auto; padding: 56px 20px 72px">
@@ -234,7 +242,7 @@ ${rows}
 
   // sitemap, robots
   const today = new Date().toISOString().slice(0, 10);
-  const urls = ['', 'coach.html', 'records.html'].concat(fighters.map((f) => 'fighters/' + encodeURIComponent(slug(f.name)) + '.html'));
+  const urls = ['', 'classes.html', 'price.html', 'coach.html', 'records.html'].concat(fighters.map((f) => 'fighters/' + encodeURIComponent(slug(f.name)) + '.html'));
   const sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map((u) => `  <url><loc>${SITE_URL}/${u}</loc><lastmod>${today}</lastmod></url>`).join('\n') + '\n</urlset>\n';
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), sm);
